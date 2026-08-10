@@ -43,25 +43,6 @@ Included documentation consists of:
 * Workflow Reference Manual
 * Companion documentation for *The Complete Siril & Seti Astro Suite Pro Processing Companion*
 
-### PixInsight Workflow Manager MVP
-
-The repository includes a native PixInsight workflow wrapper with preflight
-validation, optional metadata-assisted plate solving, selectable
-GradientCorrection/GraXpert, BlurXTerminator/SyQon Parallax,
-NoiseXTerminator/SyQon Prism, star separation, independent starless and stars
-branches, and PixelMath recombination.
-
-See [`pixinsight/README.md`](pixinsight/README.md) for requirements, installation,
-usage, and current limitations.
-
-PixInsight Update Manager repository URL:
-
-```text
-https://raw.githubusercontent.com/CCDASTRO/Siril-and-Seti-Astro-Pro-Workflows/main/updates/
-```
-
----
-
 ## Processing Philosophy
 
 The workflow library is built around several core principles:
