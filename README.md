@@ -32,6 +32,19 @@ Compatible with:
 * Seti Astro Suite Pro
 * Siril Workflow Assistant
 
+### Seti Astro Suite Pro workflows
+
+The eight `*_Seti*.json` files use Seti Astro Suite Pro workflow schema version 2. They now follow the same processing stages as their Siril counterparts while using Seti-native command identifiers and presets.
+
+Each workflow includes ordered linear preparation, selectable gradient correction, sharpening and denoising alternatives, star separation, independent starless and stars-only lanes, recombination, and export. In every section marked **CHOICE**, enable one tool and disable the other alternatives before processing.
+
+The Seti files can be regenerated and checked with:
+
+```powershell
+node tools/build-seti-workflows.js
+node tools/validate-seti-workflows.js
+```
+
 ---
 
 ## Documentation

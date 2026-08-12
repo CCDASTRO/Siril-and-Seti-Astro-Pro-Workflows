@@ -1,112 +1,582 @@
 {
   "schema_version": 2,
-  "name": "Chuck Faranda Dark Nebula Workflow",
-  "description": "Optimized for dark nebulae and integrated flux nebula (IFN), emphasizing preservation of faint dust and absorption lanes.",
+  "name": "Chuck Faranda Dark Nebula / IFN Workflow",
+  "description": "Dark-nebula and IFN workflow designed to retain extremely faint dust and smooth background transitions.",
   "lanes": [
-    "main"
+    "main",
+    "starless",
+    "stars",
+    "merge"
   ],
   "steps": [
     {
-      "id": "7c95fcfc4e66",
+      "id": "1a06b96db382",
+      "command_id": "",
+      "note": "Treat large-scale dust as signal. Use the lightest effective gradient correction and noise reduction. Run only one enabled option in each CHOICE block.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "1 — Linear preparation"
+    },
+    {
+      "id": "3e5bb42da483",
       "command_id": "crop",
-      "note": "Crop only stacking artifacts. Preserve all faint dust structures.",
+      "note": "Remove only unusable borders; retain real faint signal.",
       "enabled": true,
       "kind": "action",
       "lane": "main",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {},
+      "label_override": "Crop stacking artifacts"
     },
     {
-      "id": "12cb2cc7c1c7",
+      "id": "2d65f1165557",
       "command_id": "pedestal",
-      "note": "Remove pedestal conservatively; never clip the black point.",
+      "note": "Correct an offset only when needed; do not clip the background.",
       "enabled": true,
       "kind": "action",
       "lane": "main",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {},
+      "label_override": "Pedestal / black-point check"
     },
     {
-      "id": "ec4d8e5bd4de",
+      "id": "22c692744ad5",
+      "command_id": "",
+      "note": "Auto Background Extraction is enabled. Disable it before enabling GraXpert.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "CHOICE — Gradient correction"
+    },
+    {
+      "id": "1e17990957ab",
       "command_id": "abe",
-      "note": "Preferred: AutoBGE with conservative settings. Alternatives: GraXpert AI or VeraLux Nox. Avoid removing IFN or absorption features.",
+      "note": "Default for Dark Nebula / IFN. Inspect the model to ensure it contains no astronomical structure.",
       "enabled": true,
       "kind": "action",
       "lane": "main",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {},
+      "label_override": "Gradient — Auto Background Extraction"
     },
     {
-      "id": "a4e93e23120e",
+      "id": "1bdafbb15cd4",
+      "command_id": "graxpert",
+      "note": "Use GraXpert instead of ABE when its model is cleaner; do not run both by default.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Alternative — GraXpert"
+    },
+    {
+      "id": "003e32a9642f",
+      "command_id": "plate_solve",
+      "note": "Run when valid WCS metadata is absent or when downstream color calibration needs coordinates.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Plate solve / restore astrometry"
+    },
+    {
+      "id": "afc4ec9dc800",
       "command_id": "background_neutral",
-      "note": "Neutralize background carefully while preserving subtle dust gradients.",
+      "note": "Apply after gradient removal; sample true background rather than faint target signal.",
       "enabled": true,
       "kind": "action",
       "lane": "main",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {},
+      "label_override": "Background neutralization"
     },
     {
-      "id": "5b90c9c2b381",
+      "id": "cc30813ef657",
       "command_id": "white_balance",
-      "note": "Preferred: SPCC. Preserve natural broadband dust colors.",
+      "note": "Use catalog-based calibration when available, then verify realistic stellar and target color.",
       "enabled": true,
       "kind": "action",
       "lane": "main",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {},
+      "label_override": "Color calibration / white balance"
     },
     {
-      "id": "d7867da65bd6",
-      "command_id": "cosmicclarity",
-      "note": "Preferred: BlurXTerminator (0\u201310%, optional) then NoiseXTerminator (minimal). SyQon Prism is the preferred alternative for preserving faint dust. StarXTerminator is generally NOT recommended.",
+      "id": "b58c97edaf89",
+      "command_id": "aberrationai",
+      "note": "Use only when inspection shows correctable optical distortion.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Optional — Aberration correction"
+    },
+    {
+      "id": "2e866ed5348d",
+      "command_id": "",
+      "note": "Apply sharpening before strong noise reduction. Use only one enabled tool per CHOICE block.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "2 — Linear detail and noise"
+    },
+    {
+      "id": "99942d9a05d0",
+      "command_id": "",
+      "note": "BlurXTerminator mirrors the Siril default; Cosmic Clarity and SyQon Parallax are alternatives.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "CHOICE — Sharpening"
+    },
+    {
+      "id": "8d21d0203612",
+      "command_id": "rcastro",
+      "note": "Start conservatively and inspect small stars and high-contrast edges for ringing.",
       "enabled": true,
       "kind": "action",
       "lane": "main",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {
+        "product": "bxt"
+      },
+      "label_override": "Sharpen — BlurXTerminator"
     },
     {
-      "id": "1d4b80d613c7",
+      "id": "dbf0e5579801",
+      "command_id": "cosmic_clarity",
+      "note": "Use instead of BlurXTerminator.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {
+        "mode": "sharpen"
+      },
+      "label_override": "Alternative — Cosmic Clarity Sharpen"
+    },
+    {
+      "id": "c93904d53a6c",
+      "command_id": "syqontools",
+      "note": "Use instead of BlurXTerminator.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {
+        "family": "sharpening"
+      },
+      "label_override": "Alternative — SyQon Parallax"
+    },
+    {
+      "id": "45e943c2ff5f",
+      "command_id": "",
+      "note": "NoiseXTerminator mirrors the Siril default; Cosmic Clarity and SyQon Prism are alternatives.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "CHOICE — Noise reduction"
+    },
+    {
+      "id": "ec182d219100",
+      "command_id": "rcastro",
+      "note": "Reduce noise without erasing low-contrast structure; evaluate at 100% scale.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {
+        "product": "nxt"
+      },
+      "label_override": "Denoise — NoiseXTerminator"
+    },
+    {
+      "id": "cd8998afd745",
+      "command_id": "cosmic_clarity",
+      "note": "Use instead of NoiseXTerminator.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {
+        "mode": "denoise"
+      },
+      "label_override": "Alternative — Cosmic Clarity Denoise"
+    },
+    {
+      "id": "b6074c600552",
+      "command_id": "syqontools",
+      "note": "Use instead of NoiseXTerminator.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {
+        "family": "denoise"
+      },
+      "label_override": "Alternative — SyQon Prism"
+    },
+    {
+      "id": "f0e965001220",
+      "command_id": "",
+      "note": "Run exactly one star-removal option. It creates the starless and stars-only lane inputs.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "3 — Star separation"
+    },
+    {
+      "id": "9caf702bb379",
+      "command_id": "remove_stars",
+      "note": "Default native Seti option for this target.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [
+        "starless",
+        "stars_only"
+      ],
+      "preset": {
+        "tool": "darkstar"
+      },
+      "label_override": "Separate stars — DarkStar"
+    },
+    {
+      "id": "20f7e03b7a28",
+      "command_id": "rcastro",
+      "note": "RC-Astro option mirroring the Siril workflow default.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [
+        "starless",
+        "stars_only"
+      ],
+      "preset": {
+        "product": "sxt"
+      },
+      "label_override": "Separate stars — StarXTerminator"
+    },
+    {
+      "id": "255493c0e2b5",
+      "command_id": "remove_stars",
+      "note": "Use instead of the enabled star-removal step.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [
+        "starless",
+        "stars_only"
+      ],
+      "preset": {
+        "tool": "starnet"
+      },
+      "label_override": "Alternative — StarNet"
+    },
+    {
+      "id": "90c76335b2dd",
+      "command_id": "syqontools",
+      "note": "Use instead of the enabled star-removal step.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "main",
+      "inputs": [],
+      "outputs": [
+        "starless",
+        "stars_only"
+      ],
+      "preset": {
+        "family": "starless"
+      },
+      "label_override": "Alternative — SyQon Starless"
+    },
+    {
+      "id": "9374ad75898b",
+      "command_id": "",
+      "note": "Work on the starless result while preserving the stars-only image for recombination.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "starless",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "4 — Starless processing"
+    },
+    {
+      "id": "c949ec54dcf0",
+      "command_id": "",
+      "note": "One stretch is enabled. Disable it before selecting another.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "starless",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "CHOICE — Stretch"
+    },
+    {
+      "id": "e41951f41086",
+      "command_id": "ghs",
+      "note": "Stretch in small increments while protecting highlights and the background.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "starless",
+      "inputs": [
+        "starless"
+      ],
+      "outputs": [
+        "starless_stretched"
+      ],
+      "preset": {},
+      "label_override": "Stretch — Generalized Hyperbolic Stretch"
+    },
+    {
+      "id": "b9fabdc52436",
       "command_id": "stat_stretch",
-      "note": "Preferred: Statistical Stretch for IFN and faint dust. GHS may be used with very gentle increments.",
+      "note": "Target-neutral automatic alternative; verify that faint signal and highlights remain controlled.",
       "enabled": true,
       "kind": "action",
-      "lane": "main",
-      "inputs": [],
-      "outputs": []
+      "lane": "starless",
+      "inputs": [
+        "starless"
+      ],
+      "outputs": [
+        "starless_stretched"
+      ],
+      "preset": {},
+      "label_override": "Stretch — Statistical Stretch"
     },
     {
-      "id": "a8fec2325fb2",
+      "id": "c8f884d6e639",
+      "command_id": "levels",
+      "note": "Manual stretch alternative.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "starless",
+      "inputs": [
+        "starless"
+      ],
+      "outputs": [
+        "starless_stretched"
+      ],
+      "preset": {},
+      "label_override": "Alternative — Levels"
+    },
+    {
+      "id": "3bd73d198fdf",
       "command_id": "curves",
-      "note": "Apply only subtle contrast adjustments. Do not crush the background.",
+      "note": "Build contrast gradually and avoid crushed shadows or hard transitions.",
       "enabled": true,
       "kind": "action",
-      "lane": "main",
-      "inputs": [],
-      "outputs": []
+      "lane": "starless",
+      "inputs": [
+        "starless_stretched"
+      ],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Curves / global contrast"
     },
     {
-      "id": "ad24ed726baf",
+      "id": "bbcc4972f6b1",
+      "command_id": "texture_clarity",
+      "note": "Use a low amount and mask smooth background regions.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "starless",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Texture and local detail"
+    },
+    {
+      "id": "e0a1e12eab4a",
+      "command_id": "wavescale_hdr",
+      "note": "Use for bright cores or high-dynamic-range structure only.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "starless",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Optional — HDR compression"
+    },
+    {
+      "id": "44b25ffcf1f5",
       "command_id": "clahe",
-      "note": "Generally avoid. If used, apply minimally to localized structures.",
-      "enabled": true,
+      "note": "Apply lightly and watch for halos or amplified noise.",
+      "enabled": false,
       "kind": "action",
-      "lane": "main",
+      "lane": "starless",
       "inputs": [],
-      "outputs": []
+      "outputs": [],
+      "preset": {},
+      "label_override": "Optional — CLAHE local contrast"
     },
     {
-      "id": "3345f9d23733",
-      "command_id": "save_as",
-      "note": "Archive a 16-bit TIFF master before export.",
+      "id": "38aad79745e9",
+      "command_id": "remove_green",
+      "note": "Use only when an unwanted green cast remains after color calibration.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "starless",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Optional — Green reduction"
+    },
+    {
+      "id": "7504e863565b",
+      "command_id": "satchroma",
+      "note": "Increase chroma selectively; preserve natural transitions and avoid clipped channels.",
       "enabled": true,
       "kind": "action",
-      "lane": "main",
+      "lane": "starless",
       "inputs": [],
-      "outputs": []
+      "outputs": [
+        "starless_final"
+      ],
+      "preset": {},
+      "label_override": "Color grading / saturation"
+    },
+    {
+      "id": "a4c1ec7183a6",
+      "command_id": "",
+      "note": "Stretch and refine stars independently. Keep stars smaller than, but consistent with, the original image.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "stars",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "5 — Stars-only processing"
+    },
+    {
+      "id": "9e0c6bb7f1bd",
+      "command_id": "star_stretch",
+      "note": "Use a gentle stretch that retains stellar color and unsaturated cores.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "stars",
+      "inputs": [
+        "stars_only"
+      ],
+      "outputs": [
+        "stars_stretched"
+      ],
+      "preset": {},
+      "label_override": "Star stretch"
+    },
+    {
+      "id": "bc968a3fb8c2",
+      "command_id": "curves",
+      "note": "Adjust contrast and saturation minimally.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "stars",
+      "inputs": [
+        "stars_stretched"
+      ],
+      "outputs": [
+        "stars_final"
+      ],
+      "preset": {},
+      "label_override": "Stars-only curves"
+    },
+    {
+      "id": "87c721088294",
+      "command_id": "halo_b_gon",
+      "note": "Use only on objectionable halos and inspect for dark rings.",
+      "enabled": false,
+      "kind": "action",
+      "lane": "stars",
+      "inputs": [],
+      "outputs": [
+        "stars_final"
+      ],
+      "preset": {},
+      "label_override": "Optional — Halo reduction"
+    },
+    {
+      "id": "4f0bd4e83f47",
+      "command_id": "",
+      "note": "Recombine only after both branches are complete; compare with the original integrated master.",
+      "enabled": true,
+      "kind": "note",
+      "lane": "merge",
+      "inputs": [],
+      "outputs": [],
+      "preset": {},
+      "label_override": "6 — Recombine and export"
+    },
+    {
+      "id": "7923e5678e92",
+      "command_id": "add_stars",
+      "note": "Combine starless_final and stars_final without clipping highlights or creating dark seams.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "merge",
+      "inputs": [
+        "starless_final",
+        "stars_final"
+      ],
+      "outputs": [
+        "final_color"
+      ],
+      "preset": {},
+      "label_override": "Restore / add stars"
+    },
+    {
+      "id": "fa79acff12ef",
+      "command_id": "save_as",
+      "note": "Archive a full-resolution master before producing web or print derivatives.",
+      "enabled": true,
+      "kind": "action",
+      "lane": "merge",
+      "inputs": [
+        "final_color"
+      ],
+      "outputs": [],
+      "preset": {},
+      "label_override": "Save final image"
     }
-  ],
-  "workflow_id": "CFPW-104",
-  "author": "Chuck Faranda"
+  ]
 }
